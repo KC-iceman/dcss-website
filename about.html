@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · Digital Creative Solutions Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0b1f2e; --navy-mid: #142534;
+    --teal: #2a9d8f; --teal-light: #4ecdc4;
+    --gold: #c8a65a; --white: #ffffff;
+    --muted: rgba(255,255,255,0.5); --border: rgba(255,255,255,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 64px; display: flex; justify-content: space-between; align-items: center; background: rgba(11,31,46,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
+  .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); }
+  .nav-cta { color: var(--white) !important; border: 1px solid rgba(255,255,255,0.3) !important; padding: 10px 24px; border-radius: 100px; }
+
+  .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 24px; }
+
+  .about-hero { padding: 160px 64px 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: end; border-bottom: 1px solid var(--border); }
+  .about-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(56px, 8vw, 96px); font-weight: 300; line-height: 0.95; color: var(--white); }
+  .about-title em { font-style: italic; color: var(--teal-light); }
+  .about-hero-right { padding-bottom: 8px; }
+  .about-hero-text { font-size: 16px; font-weight: 300; color: var(--muted); line-height: 1.9; }
+
+  .story { padding: 120px 64px; background: var(--navy-mid); }
+  .story-inner { display: grid; grid-template-columns: 200px 1fr; gap: 80px; }
+  .story-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding-top: 6px; }
+  .story-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 2.5vw, 30px); font-weight: 300; line-height: 1.6; color: var(--white); }
+  .story-text em { font-style: italic; color: var(--teal-light); }
+
+  .values { padding: 120px 64px; background: var(--navy); }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-top: 64px; }
+  .value-item { background: var(--navy); padding: 48px 40px; }
+  .value-num { font-size: 10px; letter-spacing: 2px; color: var(--teal); font-weight: 500; margin-bottom: 20px; }
+  .value-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--white); margin-bottom: 14px; }
+  .value-text { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.7; }
+
+  .stats-full { padding: 80px 64px; background: var(--navy-mid); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; }
+  .stat-box { padding: 48px 40px; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+  .stat-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+  .contact-section { padding: 120px 64px; background: var(--navy); text-align: center; }
+  .contact-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 5vw, 64px); font-weight: 300; color: var(--white); margin-bottom: 16px; }
+  .contact-title em { font-style: italic; color: var(--teal-light); }
+  .contact-sub { font-size: 15px; font-weight: 300; color: var(--muted); margin-bottom: 40px; }
+  .contact-email { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--teal-light); text-decoration: none; border-bottom: 1px solid rgba(78,205,196,0.3); padding-bottom: 4px; transition: border-color 0.2s; }
+  .contact-email:hover { border-color: var(--teal-light); }
+
+  footer { background: var(--navy); border-top: 1px solid var(--border); padding: 48px 64px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--white); }
+  .footer-logo span { color: var(--teal); }
+  .footer-links { display: flex; gap: 32px; list-style: none; }
+  .footer-links a { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 11px; color: var(--muted); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .about-hero { padding: 120px 24px 60px; grid-template-columns: 1fr; gap: 40px; }
+    .story { padding: 80px 24px; }
+    .story-inner { grid-template-columns: 1fr; gap: 20px; }
+    .values { padding: 80px 24px; }
+    .values-grid { grid-template-columns: 1fr; }
+    .stats-full { padding: 40px 24px; grid-template-columns: repeat(2, 1fr); }
+    .contact-section { padding: 80px 24px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span>DCSS</span> · Digital Creative Solutions Studio</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="app.html">App</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<div class="about-hero">
+  <div>
+    <div class="eyebrow">Our Story</div>
+    <h1 class="about-title">built with<br><em>purpose</em></h1>
+  </div>
+  <div class="about-hero-right">
+    <p class="about-hero-text">
+      Digital Creative Solutions Studio was born from a simple belief: that everyone deserves access to beautiful, professional digital tools — without needing a degree in design or finance to use them.
+    </p>
+  </div>
+</div>
+
+<div class="story">
+  <div class="story-inner">
+    <div class="story-label">Our Mission</div>
+    <div class="story-text">
+      We create <em>beautifully designed</em> digital templates that make everyday planning feel effortless. From managing your budget to planning your wedding, our products are crafted to work the moment you open them — no setup required, no experience needed.
+      <br><br>
+      Every template is built with real people in mind: busy professionals, newlyweds, small business owners, and anyone who wants to take control of their finances and their time.
+    </div>
+  </div>
+</div>
+
+<div class="values">
+  <div class="eyebrow">What We Stand For</div>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,52px);font-weight:300;color:var(--white);">our <span style="font-style:italic;color:var(--teal-light);">values</span></h2>
+  <div class="values-grid">
+    <div class="value-item">
+      <div class="value-num">Beauty</div>
+      <div class="value-title">Design that Delights</div>
+      <div class="value-text">We believe functional tools can also be beautiful. Every product is designed with the same care you'd expect from premium software.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-num">Simplicity</div>
+      <div class="value-title">Ready from Day One</div>
+      <div class="value-text">No tutorials, no setup headaches. Download, open, and start — our templates are pre-built and ready to use immediately.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-num">Value</div>
+      <div class="value-title">Professional at Any Budget</div>
+      <div class="value-text">Premium quality shouldn't cost a premium price. We keep our products affordable so everyone can access the tools they need.</div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-full">
+  <div class="stat-box">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">5.0★</div>
+    <div class="stat-label">Average Rating</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Digital Products</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Instant Download</div>
+  </div>
+</div>
+
+<div class="contact-section" id="contact">
+  <h2 class="contact-title">let's <em>connect</em></h2>
+  <p class="contact-sub">Have a question, request, or just want to say hello?</p>
+  <a href="mailto:digital.creative.solutions.studio@gmail.com" class="contact-email">digital.creative.solutions.studio@gmail.com</a>
+</div>
+
+<footer>
+  <div class="footer-logo"><span>DCSS</span> · Digital Creative Solutions Studio</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="app.html">App</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 All rights reserved</div>
+</footer>
+
+</body>
+</html>

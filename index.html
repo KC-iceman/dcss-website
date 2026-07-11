@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Creative Solutions Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0b1f2e;
+    --navy-mid: #142534;
+    --teal: #2a9d8f;
+    --teal-light: #4ecdc4;
+    --gold: #c8a65a;
+    --white: #ffffff;
+    --off-white: #f5f5f2;
+    --muted: rgba(255,255,255,0.5);
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    padding: 28px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(11,31,46,0.95);
+    backdrop-filter: blur(16px);
+    padding: 18px 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--white) !important;
+    border: 1px solid rgba(255,255,255,0.3) !important;
+    padding: 10px 24px;
+    border-radius: 100px;
+    transition: border-color 0.2s, background 0.2s !important;
+  }
+  .nav-cta:hover {
+    border-color: var(--teal) !important;
+    background: rgba(42,157,143,0.1);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 64px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(42,157,143,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(200,166,90,0.06) 0%, transparent 50%);
+  }
+
+  .hero-counter {
+    position: absolute;
+    top: 50%;
+    right: 64px;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+  }
+
+  .hero-year {
+    position: absolute;
+    bottom: 80px;
+    right: 64px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 10vw, 140px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 48px;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--teal-light);
+  }
+  .hero-h1 .gold { color: var(--gold); font-style: italic; }
+
+  .hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 360px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--teal);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #238a7d; }
+  .btn-secondary {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-secondary:hover { color: var(--white); }
+
+  /* scroll indicator */
+  .scroll-line {
+    position: absolute;
+    bottom: 0;
+    left: 64px;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--teal));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    gap: 60px;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--gold); margin-right: 60px; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 64px; }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--teal-light); }
+  .section-title .gold { font-style: italic; color: var(--gold); }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--navy); }
+
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+  }
+  .products-header-left { max-width: 500px; }
+  .products-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .product-item {
+    background: var(--navy);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .product-item:hover { background: var(--navy-mid); }
+  .product-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .product-item:hover::after { transform: scaleX(1); }
+
+  .product-emoji {
+    font-size: 36px;
+    margin-bottom: 32px;
+    display: block;
+  }
+  .product-num {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .product-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .product-was {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    text-decoration: line-through;
+    margin-left: 8px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .product-arrow {
+    position: absolute;
+    top: 48px; right: 40px;
+    font-size: 20px;
+    color: var(--muted);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .product-item:hover .product-arrow {
+    color: var(--teal);
+    transform: translate(4px, -4px);
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--navy-mid); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: center;
+  }
+  .about-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 48px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 48px;
+  }
+  .stat-item {
+    background: var(--navy-mid);
+    padding: 28px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .about-right { }
+  .feature-list { display: flex; flex-direction: column; }
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-item:first-child { border-top: 1px solid var(--border); }
+  .feature-num {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--teal);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .feature-copy { }
+  .feature-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .feature-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--navy); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 64px;
+  }
+  .testi-item {
+    background: var(--navy);
+    padding: 40px;
+  }
+  .testi-stars {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .testi-author {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--navy-mid);
+    text-align: center;
+    padding: 160px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(42,157,143,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-title em { font-style: italic; color: var(--teal-light); }
+  .cta-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    padding: 48px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--teal); }
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 60px; }
+    .hero-counter, .hero-year { display: none; }
+    section { padding: 80px 24px; }
+    .products-header { flex-direction: column; gap: 20px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; gap: 60px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .cta-section { padding: 100px 24px; }
+    .cta-actions { flex-direction: column; align-items: center; }
+    .scroll-line { left: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><span>DCSS</span> · Digital Creative Solutions Studio</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="app.html">App</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="scroll-line"></div>
+  <div class="hero-counter">templates · planners · apps</div>
+
+  <div class="hero-tag">Modern Digital Products</div>
+  <h1 class="hero-h1">
+    work<br>
+    <em>smarter.</em><br>
+    plan <span class="gold">better.</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-sub">
+      Beautiful, professional digital templates — Excel spreadsheets, wedding planners, and budgeting apps designed to help you take control of every part of your life.
+    </p>
+    <div class="hero-actions">
+      <a href="products.html" class="btn-primary">Browse products →</a>
+      <a href="about.html" class="btn-secondary">Our story ↗</a>
+    </div>
+  </div>
+  <div class="hero-year">©2026</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Excel Templates</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Wedding Planners</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Budget Trackers</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Instant Download</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Google Sheets Compatible</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">5-Star Rated</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Excel Templates</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Wedding Planners</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Budget Trackers</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Instant Download</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Google Sheets Compatible</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">5-Star Rated</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="products-header">
+    <div class="products-header-left">
+      <div class="eyebrow">Our Collection</div>
+      <h2 class="section-title">tools built with <em>intention</em></h2>
+    </div>
+    <a href="products.html" class="btn-secondary">View all products →</a>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-item">
+      <span class="product-emoji">📊</span>
+      <div class="product-num">01 · Bestseller</div>
+      <div class="product-name">Premier Budget Planner</div>
+      <div class="product-desc">23 automated worksheets, live dashboard, monthly trackers, debt payoff & savings goals. Excel & Google Sheets.</div>
+      <div class="product-price">$17.99 <span class="product-was">$29.99</span></div>
+      <div class="product-arrow">↗</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">💍</span>
+      <div class="product-num">02 · Most Loved</div>
+      <div class="product-name">Wedding Planner</div>
+      <div class="product-desc">Complete planning system with guest lists, vendor tracking, budget breakdown & timeline from engagement to honeymoon.</div>
+      <div class="product-price">$14.99 <span class="product-was">$24.99</span></div>
+      <div class="product-arrow">↗</div>
+    </div>
+    <div class="product-item">
+      <span class="product-emoji">💼</span>
+      <div class="product-num">03 · New Arrival</div>
+      <div class="product-name">Excel Template Bundle</div>
+      <div class="product-desc">Professional business & personal templates — invoices, project planners, habit trackers & more in one bundle.</div>
+      <div class="product-price">$24.99 <span class="product-was">$39.99</span></div>
+      <div class="product-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="eyebrow">About Us</div>
+      <h2 class="section-title">designed for <span class="gold">real life</span></h2>
+      <p class="about-body">
+        At Digital Creative Solutions Studio, we believe powerful tools should be beautiful and easy to use. Every product is crafted to save you time, reduce stress, and look professional from the moment you open it.
+      </p>
+      <p class="about-body">
+        No experience needed. Just download, open, and start. Every template works in Microsoft Excel and Google Sheets, and comes fully editable so you can make it yours.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5.0★</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Products</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Instant Download</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-num">01</div>
+          <div class="feature-copy">
+            <div class="feature-title">Instant Digital Download</div>
+            <div class="feature-text">No waiting, no shipping. Access your files the moment you purchase.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">02</div>
+          <div class="feature-copy">
+            <div class="feature-title">Excel & Google Sheets</div>
+            <div class="feature-text">Every template works seamlessly in both platforms — your choice.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">03</div>
+          <div class="feature-copy">
+            <div class="feature-title">Fully Editable</div>
+            <div class="feature-text">Customize colors, fonts, and layout to match your personal style.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">04</div>
+          <div class="feature-copy">
+            <div class="feature-title">Free Lifetime Updates</div>
+            <div class="feature-text">Every purchase includes all future updates at no extra charge.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="eyebrow">What Customers Say</div>
+  <h2 class="section-title">loved by <em>hundreds</em></h2>
+  <div class="testi-grid">
+    <div class="testi-item">
+      <div class="testi-stars">★ ★ ★ ★ ★</div>
+      <div class="testi-quote">"This budget planner completely transformed how I manage money. The automated dashboards alone are worth triple the price."</div>
+      <div class="testi-author">— Sarah M. · Verified Buyer</div>
+    </div>
+    <div class="testi-item">
+      <div class="testi-stars">★ ★ ★ ★ ★</div>
+      <div class="testi-quote">"We used the wedding planner for our entire engagement. Everything in one place — it kept us calm through the whole process."</div>
+      <div class="testi-author">— Jessica R. · Verified Buyer</div>
+    </div>
+    <div class="testi-item">
+      <div class="testi-stars">★ ★ ★ ★ ★</div>
+      <div class="testi-quote">"The Excel bundle is incredible value. I use the invoice tracker and habit planner every single day for my small business."</div>
+      <div class="testi-author">— Marcus T. · Verified Buyer</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2 class="cta-title">ready to get<br><em>organized?</em></h2>
+  <p class="cta-sub">Join hundreds of happy customers. Instant download. No experience needed.</p>
+  <div class="cta-actions">
+    <a href="products.html" class="btn-primary">Shop all products →</a>
+    <a href="mailto:digital.creative.solutions.studio@gmail.com" class="btn-secondary">Contact us ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>DCSS</span> · Digital Creative Solutions Studio</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="app.html">App</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 All rights reserved</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+</script>
+</body>
+</html>
