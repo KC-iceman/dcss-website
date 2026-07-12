@@ -17,9 +17,9 @@
   body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
 
   nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 64px; display: flex; justify-content: space-between; align-items: center; background: rgba(11,31,46,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
-  .nav-logo { font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--white); text-decoration: none; }
+  .nav-logo { font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
   .nav-logo span { color: var(--teal); }
-  .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
+  .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; flex-shrink: 0; }
   .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
   .nav-links a:hover, .nav-links a.active { color: var(--white); }
   .nav-cta { color: var(--white) !important; border: 1px solid rgba(255,255,255,0.3) !important; padding: 10px 24px; border-radius: 100px; }
@@ -29,20 +29,32 @@
   .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(56px, 8vw, 100px); font-weight: 300; line-height: 0.95; color: var(--white); }
   .page-title em { font-style: italic; color: var(--teal-light); }
 
-  .products-full { padding: 80px 64px 120px; }
-  .products-full-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); }
+  .products-full { padding: 0 0 120px; }
 
-  .product-card { background: var(--navy); padding: 56px 48px; position: relative; transition: background 0.3s; cursor: pointer; }
+  /* Every product card: same 2-col layout */
+  .product-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+    background: var(--navy);
+    transition: background 0.3s;
+    position: relative;
+  }
   .product-card:hover { background: var(--navy-mid); }
-  .product-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-
-  .product-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .product-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--teal);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
   .product-card:hover::after { transform: scaleX(1); }
 
-  .product-badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); border: 1px solid rgba(42,157,143,0.3); padding: 4px 12px; border-radius: 100px; margin-bottom: 28px; }
+  /* Left: text content */
+  .product-content { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; }
+
+  .product-badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); border: 1px solid rgba(42,157,143,0.3); padding: 4px 12px; border-radius: 100px; margin-bottom: 32px; width: fit-content; }
   .product-badge.gold-badge { color: var(--gold); border-color: rgba(200,166,90,0.3); }
 
-  .product-icon { font-size: 48px; margin-bottom: 32px; display: block; }
   .product-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--white); margin-bottom: 16px; line-height: 1.1; }
   .product-desc { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.8; margin-bottom: 32px; }
 
@@ -50,13 +62,25 @@
   .product-features li { font-size: 13px; font-weight: 300; color: var(--muted); padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
   .product-features li::before { content: '—'; color: var(--teal); flex-shrink: 0; }
 
-  .product-footer { display: flex; align-items: center; gap: 24px; }
+  .product-footer { display: flex; align-items: center; gap: 24px; margin-top: auto; }
   .price { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--gold); }
   .price-was { font-size: 13px; color: rgba(255,255,255,0.2); text-decoration: line-through; font-family: 'DM Sans'; }
   .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--teal); color: var(--white); font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 28px; border-radius: 100px; text-decoration: none; transition: background 0.2s; }
   .btn-primary:hover { background: #238a7d; }
 
-  .product-visual { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 48px; display: flex; align-items: center; justify-content: center; font-size: 80px; min-height: 300px; }
+  /* Right: image panel — identical for all products */
+  .product-img-panel {
+    border-left: 1px solid var(--border);
+    overflow: hidden;
+    min-height: 480px;
+  }
+  .product-img-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
 
   footer { background: var(--navy); border-top: 1px solid var(--border); padding: 48px 64px; display: flex; justify-content: space-between; align-items: center; }
   .footer-logo { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--white); }
@@ -67,9 +91,9 @@
     nav { padding: 16px 24px; }
     .nav-links { display: none; }
     .page-hero { padding: 120px 24px 60px; }
-    .products-full { padding: 40px 24px 80px; }
-    .products-full-grid { grid-template-columns: 1fr; }
-    .product-card.featured { grid-column: span 1; grid-template-columns: 1fr; gap: 40px; }
+    .product-card { grid-template-columns: 1fr; }
+    .product-content { padding: 48px 24px; }
+    .product-img-panel { min-height: 280px; border-left: none; border-top: 1px solid var(--border); }
     footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
   }
 </style>
@@ -93,48 +117,49 @@
 </div>
 
 <div class="products-full">
-  <div class="products-full-grid">
 
-    <!-- FEATURED -->
-    <div class="product-card featured">
-      <div>
-        <span class="product-badge">★ Bestseller</span>
-        <span class="product-icon">📊</span>
-        <div class="product-title">Premier Budget Planner</div>
-        <div class="product-desc">The complete financial control system. Track every dollar, crush debt, and build wealth — all in one beautifully designed spreadsheet.</div>
-        <ul class="product-features">
-          <li>23 fully automated worksheets</li>
-          <li>12 monthly budget trackers</li>
-          <li>Live dashboard with KPIs & charts</li>
-          <li>Net Worth & Debt Payoff Tracker</li>
-          <li>50/30/20 Budget Rule planner</li>
-          <li>Sinking Funds & No-Spend Challenge</li>
-          <li>3 professional color themes</li>
-          <li>Excel & Google Sheets compatible</li>
-        </ul>
-        <div class="product-footer">
-          <div>
-            <div class="price">$17.99</div>
-            <div class="price-was">was $29.99</div>
-          </div>
-          <a href="#" class="btn-primary">Shop on Etsy →</a>
-        </div>
-      </div>
-      <div class="product-visual">📊</div>
-    </div>
-
-    <!-- WEDDING -->
-    <div class="product-card">
-      <span class="product-badge gold-badge">Most Loved</span>
-      <span class="product-icon">💍</span>
-      <div class="product-title">Wedding Planner</div>
-      <div class="product-desc">Plan your perfect day from engagement to honeymoon with our complete wedding planning system.</div>
+  <!-- BUDGET PLANNER -->
+  <div class="product-card">
+    <div class="product-content">
+      <span class="product-badge">★ Bestseller</span>
+      <div class="product-title">Premier Budget Planner</div>
+      <div class="product-desc">The complete financial control system. Track every dollar, crush debt, and build wealth — all in one beautifully designed spreadsheet.</div>
       <ul class="product-features">
-        <li>Guest list & RSVP tracker</li>
-        <li>Vendor contact management</li>
+        <li>23 fully automated worksheets</li>
+        <li>12 monthly budget trackers</li>
+        <li>Live dashboard with KPIs & charts</li>
+        <li>Net Worth & Debt Payoff Tracker</li>
+        <li>50/30/20 Budget Rule planner</li>
+        <li>Sinking Funds & No-Spend Challenge</li>
+        <li>3 professional color themes</li>
+        <li>Excel & Google Sheets compatible</li>
+      </ul>
+      <div class="product-footer">
+        <div>
+          <div class="price">$17.99</div>
+          <div class="price-was">was $29.99</div>
+        </div>
+        <a href="#" class="btn-primary">Shop on Etsy →</a>
+      </div>
+    </div>
+    <div class="product-img-panel">
+      <img src="budget-mockup.png" alt="Premier Budget Planner">
+    </div>
+  </div>
+
+  <!-- WEDDING PLANNER -->
+  <div class="product-card">
+    <div class="product-content">
+      <span class="product-badge gold-badge">Most Loved</span>
+      <div class="product-title">Wedding Planner & Organizer</div>
+      <div class="product-desc">Plan your perfect day from engagement to honeymoon — 40+ automated sheets, live dashboard, and a 49-page printable binder.</div>
+      <ul class="product-features">
+        <li>Guest list & RSVP tracker (150+ guests)</li>
         <li>Full wedding budget breakdown</li>
+        <li>Vendor contacts & contracts</li>
         <li>Day-of timeline planner</li>
-        <li>Seating chart organizer</li>
+        <li>49-page printable wedding binder</li>
+        <li>Excel, Google Sheets, PDF & PowerPoint</li>
       </ul>
       <div class="product-footer">
         <div>
@@ -144,30 +169,70 @@
         <a href="#" class="btn-primary">Shop on Etsy →</a>
       </div>
     </div>
+    <div class="product-img-panel">
+      <img src="wedding-mockup.png" alt="Wedding Planner & Organizer">
+    </div>
+  </div>
 
-    <!-- BUNDLE -->
-    <div class="product-card">
-      <span class="product-badge">New Arrival</span>
-      <span class="product-icon">💼</span>
-      <div class="product-title">Excel Template Bundle</div>
-      <div class="product-desc">Professional business & personal templates for tracking, reporting, and planning — everything in one bundle.</div>
+  <!-- RESUME TEMPLATES -->
+  <div class="product-card">
+    <div class="product-content">
+      <span class="product-badge">12 Industries</span>
+      <div class="product-title">Professional Resume Templates</div>
+      <div class="product-desc">Industry-specific resume templates that pass every ATS screen — with a Visual version for direct applications and an ATS-Safe version for job portals.</div>
       <ul class="product-features">
-        <li>Invoice & billing tracker</li>
-        <li>Project planner & timeline</li>
-        <li>Habit & goal tracker</li>
-        <li>Inventory management sheet</li>
-        <li>Annual business dashboard</li>
+        <li>Visual + ATS-Safe versions included</li>
+        <li>1-page & 2-page for each version</li>
+        <li>Matching cover letter templates</li>
+        <li>6 professional color themes — all included</li>
+        <li>Word (.docx) & Google Docs compatible</li>
+        <li>Passes Taleo, Workday, iCIMS, Greenhouse & Indeed</li>
+        <li>Bonus: Resume Writing Guide & Action Verbs Guide</li>
+        <li>Available for Tech, Finance, Healthcare, Legal & more</li>
       </ul>
       <div class="product-footer">
         <div>
-          <div class="price">$24.99</div>
-          <div class="price-was">was $39.99</div>
+          <div class="price">$9.99</div>
+          <div class="price-was">was $17.99</div>
         </div>
         <a href="#" class="btn-primary">Shop on Etsy →</a>
       </div>
     </div>
-
+    <div class="product-img-panel">
+      <img src="resume-mockup.png" alt="Professional Resume Templates">
+    </div>
   </div>
+
+
+  <!-- RETIREMENT PLANNER -->
+  <div class="product-card">
+    <div class="product-content">
+      <span class="product-badge">3 Tiers Available</span>
+      <div class="product-title">Ultimate Retirement Plan</div>
+      <div class="product-desc">The most complete retirement planning spreadsheet available — from a beginner 6-sheet starter to a 17-sheet professional plan covering every aspect of retirement to age 100.</div>
+      <ul class="product-features">
+        <li>Monte Carlo simulation — 1,000 market scenarios</li>
+        <li>Social Security breakeven: age 62 vs 67 vs 70</li>
+        <li>RMD Calculator — IRS table ages 73–95</li>
+        <li>Healthcare Gap — ACA costs before Medicare at 65</li>
+        <li>Roth conversion & tax bracket management</li>
+        <li>Inflation stress test at 2%, 4%, 6%</li>
+        <li>Bucket strategy & withdrawal order planner</li>
+        <li>3 color themes — Excel & Google Sheets</li>
+      </ul>
+      <div class="product-footer">
+        <div>
+          <div class="price">From $6.99</div>
+          <div class="price-was">Simple · Basic · Advanced</div>
+        </div>
+        <a href="#" class="btn-primary">Shop on Etsy →</a>
+      </div>
+    </div>
+    <div class="product-img-panel">
+      <img src="retirement-mockup.png" alt="Ultimate Retirement Plan">
+    </div>
+  </div>
+
 </div>
 
 <footer>
