@@ -1,270 +1,95 @@
-<title>Privacy Policy — Pantry to Fork</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Pantry Dominator</title>
+<meta name="description" content="How Pantry Dominator handles your information.">
+<link rel="icon" href="pantry-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg:       #F7F4F0;
-    --surface:  #FFFFFF;
-    --text:     #1A1410;
-    --muted:    #6B5B4E;
-    --border:   #E2D8D0;
-    --accent:   #C4522A;
-    --accent-dim: #9E3E1C;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg:      #100C09;
-      --surface: #1C1410;
-      --text:    #EAE0D5;
-      --muted:   #7A6555;
-      --border:  #2C1F16;
-      --accent:  #C4522A;
-      --accent-dim: #D46840;
-    }
-  }
-
-  :root[data-theme="light"] {
-    --bg:      #F7F4F0;
-    --surface: #FFFFFF;
-    --text:    #1A1410;
-    --muted:   #6B5B4E;
-    --border:  #E2D8D0;
-    --accent:  #C4522A;
-    --accent-dim: #9E3E1C;
-  }
-
-  :root[data-theme="dark"] {
-    --bg:      #100C09;
-    --surface: #1C1410;
-    --text:    #EAE0D5;
-    --muted:   #7A6555;
-    --border:  #2C1F16;
-    --accent:  #C4522A;
-    --accent-dim: #D46840;
-  }
-
-  body {
-    font-family: Georgia, 'Times New Roman', serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.75;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── Header ── */
-  .site-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 24px 32px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .logo-mark {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-  }
-
-  .logo-name {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-    color: var(--text);
-  }
-  .logo-name span { color: var(--accent); }
-
-  .header-tagline {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-left: auto;
-  }
-
-  /* ── Main ── */
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 56px 32px 80px;
-  }
-
-  .doc-eyebrow {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-
-  h1 {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: clamp(26px, 4vw, 34px);
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    color: var(--text);
-    text-wrap: balance;
-    line-height: 1.2;
-    margin-bottom: 10px;
-  }
-
-  .meta {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 48px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  h2 {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-top: 44px;
-    margin-bottom: 14px;
-  }
-
-  p {
-    margin-bottom: 16px;
-    color: var(--text);
-    max-width: 65ch;
-  }
-
-  ul {
-    margin: 0 0 16px 0;
-    padding-left: 1.4em;
-    max-width: 65ch;
-  }
-  li {
-    margin-bottom: 8px;
-  }
-
-  .highlight-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 4px;
-    padding: 16px 20px;
-    margin: 24px 0;
-    font-size: 15px;
-  }
-
-  a {
-    color: var(--accent-dim);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  a:hover { color: var(--accent); }
-
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 32px;
-    text-align: center;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 12px;
-    color: var(--muted);
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0b1f2e;--navy-mid:#142534;--teal:#2a9d8f;--teal-light:#4ecdc4;--muted:rgba(255,255,255,.62);--border:rgba(255,255,255,.08)}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:#fff;line-height:1.7;font-weight:300}
+a{color:var(--teal-light)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 64px;border-bottom:1px solid var(--border)}
+nav a{font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav .logo{color:#fff}.logo span,footer span span{color:var(--teal)}
+nav ul{display:flex;gap:40px;list-style:none}
+nav a.active,nav a:hover{color:#fff}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.1}
+h1{font-size:clamp(48px,7vw,80px);margin-bottom:20px}
+h1 em{color:var(--teal-light)}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:28px}
+h3{font-size:16px;font-weight:500;margin-bottom:6px}
+p{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 290px;gap:72px;align-items:center;padding:72px 64px}
+.icon{width:72px;height:72px;border-radius:16px;margin-bottom:24px}
+.lead{max-width:46ch;margin-bottom:28px;font-size:16px}
+.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:500;text-decoration:none;padding:13px 28px;border-radius:100px}
+.small{font-size:13px;margin-top:16px}
+.shot{width:100%;height:auto;border-radius:32px;border:8px solid #000;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+section.band{padding:80px 64px;border-top:1px solid var(--border)}
+section.alt{background:var(--navy-mid)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--border);border-radius:8px;padding:28px}
+.card p{font-size:14px}
+.doc{max-width:720px;margin:0 auto;padding:56px 24px 72px}
+.doc h1{font-size:52px}
+.doc h2{font-size:28px;margin:36px 0 10px}
+.doc p,.doc li{color:rgba(255,255,255,.82);margin-bottom:10px;font-size:15px}
+.doc ul{padding-left:20px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:40px 64px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+footer a{margin-left:20px}
+@media(max-width:768px){nav{padding:16px 24px}nav ul{display:none}.hero{grid-template-columns:1fr;padding:48px 24px;gap:48px}.shot{max-width:280px;display:block;margin:0 auto}section.band{padding:56px 24px}.grid{grid-template-columns:1fr}footer{padding:32px 24px}}
 </style>
-
-<header class="site-header">
-  <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="18" cy="18" r="16" stroke="#C4522A" stroke-width="2"/>
-    <rect x="17" y="18" width="2" height="10" fill="#C4522A"/>
-    <rect x="11" y="8" width="2" height="10" fill="#C4522A"/>
-    <rect x="17" y="8" width="2" height="10" fill="#C4522A"/>
-    <rect x="23" y="8" width="2" height="10" fill="#C4522A"/>
-    <rect x="11" y="17" width="14" height="2" fill="#C4522A"/>
-    <ellipse cx="9" cy="7" rx="4" ry="6" fill="#C4522A"/>
-    <ellipse cx="27" cy="7" rx="4" ry="6" fill="#C4522A"/>
-  </svg>
-  <div class="logo-name">pantry <span>to</span> fork</div>
-  <div class="header-tagline">Privacy Policy</div>
-</header>
-
-<main>
-  <div class="doc-eyebrow">Legal</div>
-  <h1>Privacy Policy</h1>
-  <div class="meta">Effective date: July 18, 2026 &nbsp;·&nbsp; Last updated: July 18, 2026</div>
-
-  <div class="highlight-box">
-    Pantry to Fork is a cooking assistant app. We collect only what's needed to make the app work — your pantry data stays yours, and we don't sell it to anyone.
-  </div>
-
-  <h2>1. Who We Are</h2>
-  <p>Pantry to Fork ("we," "our," or "us") is a mobile application that helps you manage your pantry, discover recipes, plan meals, and build grocery lists. Our contact email is <a href="mailto:digital.creative.solutions.studio@gmail.com">digital.creative.solutions.studio@gmail.com</a>.</p>
-
-  <h2>2. Information We Collect</h2>
-  <p>We collect information you provide directly and information generated as you use the app:</p>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo"><span>DCSS</span> · Digital Creative Solutions Studio</a>
   <ul>
-    <li><strong>Account information</strong> — email address when you create an account</li>
-    <li><strong>Pantry and fridge data</strong> — food items and ingredients you add manually, by camera scan, barcode, or receipt</li>
-    <li><strong>Recipes</strong> — recipes you save, create, or import</li>
-    <li><strong>Meal plans and shopping lists</strong> — meal plans and grocery lists you build in the app</li>
-    <li><strong>Camera images</strong> — photos you take within the app to scan food, receipts, or recipes (processed immediately; images are not stored on our servers)</li>
-    <li><strong>Usage data</strong> — app interactions and crash reports used to improve stability</li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="app.html" class="active">App</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="index.html#contact">Get in touch</a></li>
   </ul>
-
-  <h2>3. How We Use Your Information</h2>
-  <p>We use the information we collect to:</p>
-  <ul>
-    <li>Provide and personalize the app's features (pantry management, recipe discovery, meal planning)</li>
-    <li>Process camera images through AI to identify food items, estimate calories, or digitize recipes</li>
-    <li>Sync your data across your devices</li>
-    <li>Respond to your support requests</li>
-    <li>Improve app performance and fix bugs</li>
-  </ul>
-  <p>We do not use your data for advertising, and we do not sell it to third parties.</p>
-
-  <h2>4. Third-Party Services</h2>
-  <p>The app relies on the following third-party services, each with their own privacy policy:</p>
-  <ul>
-    <li><strong>Supabase</strong> — database and authentication infrastructure. Your account and pantry data are stored on Supabase servers.</li>
-    <li><strong>Anthropic (Claude API)</strong> — AI processing for food identification, recipe generation, and adaptation. Images and text you submit to AI features are sent to Anthropic for processing.</li>
-    <li><strong>Spoonacular</strong> — recipe search and nutritional data.</li>
-    <li><strong>TheMealDB</strong> — food photography for recipe results.</li>
-    <li><strong>Expo / EAS</strong> — app delivery and over-the-air updates.</li>
-  </ul>
-
-  <h2>5. Camera and Photo Access</h2>
-  <p>The app requests camera permission solely to enable its scan features (Add to Pantry, Scan Receipt, Scan Recipe, Scan Calories). Photos are sent to our AI service for processing and are not stored on our servers beyond the duration of that request.</p>
-
-  <h2>6. Data Retention</h2>
-  <p>We retain your data for as long as your account is active. You may delete your account and all associated data at any time by contacting us at <a href="mailto:digital.creative.solutions.studio@gmail.com">digital.creative.solutions.studio@gmail.com</a>. We will fulfill deletion requests within 30 days.</p>
-
-  <h2>7. Your Rights</h2>
-  <p>You have the right to:</p>
-  <ul>
-    <li>Access the personal data we hold about you</li>
-    <li>Request correction of inaccurate data</li>
-    <li>Request deletion of your data</li>
-    <li>Export your data in a portable format</li>
-  </ul>
-  <p>To exercise any of these rights, contact us at <a href="mailto:digital.creative.solutions.studio@gmail.com">digital.creative.solutions.studio@gmail.com</a>.</p>
-
-  <h2>8. Children's Privacy</h2>
-  <p>Pantry to Fork is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected such information, please contact us and we will delete it promptly.</p>
-
-  <h2>9. Security</h2>
-  <p>We use industry-standard encryption (TLS) for all data transmitted between the app and our servers. Data stored in our database is protected by Supabase's security infrastructure.</p>
-
-  <h2>10. Changes to This Policy</h2>
-  <p>We may update this privacy policy from time to time. When we do, we will update the "Last updated" date at the top of this page. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
-
-  <h2>11. Contact</h2>
-  <p>Questions about this privacy policy? Email us at <a href="mailto:digital.creative.solutions.studio@gmail.com">digital.creative.solutions.studio@gmail.com</a>.</p>
+</nav>
+<main class="doc">
+<h1>Privacy Policy</h1>
+<p class="date">Effective July 18, 2026 · Last updated December 14, 2026</p>
+<h2>Who we are</h2>
+<p>Pantry Dominator is a cooking app that helps you manage your pantry, find recipes, plan meals and build grocery lists. Contact us at <a href="mailto:digital.creative.solutions.studio@gmail.com">digital.creative.solutions.studio@gmail.com</a>.</p>
+<h2>What stays on your phone</h2>
+<p>Your pantry and fridge items, recipes, saved photos, meal plan, shopping list and settings are stored on your phone. You do not need an account. Deleting the app deletes them, although a phone backup may keep a copy.</p>
+<h2>What leaves your phone when you use a feature</h2>
+<ul>
+<li>AI features: photos and text you submit are sent through our server (hosted by Supabase) to OpenAI to identify food, read recipes and receipts, or create and adapt recipes. We do not save your photos on our server. OpenAI handles them under its own privacy policy.</li>
+<li>Importing a recipe: the link is sent to our server and to the website it came from, which may be TikTok, Instagram, Facebook, Pinterest or YouTube.</li>
+<li>Recipe search and pictures: search words and ingredient names are sent to Spoonacular and TheMealDB. Some pictures load from Unsplash.</li>
+<li>Barcode scanning: the barcode number is sent to Open Food Facts.</li>
+<li>Cost estimate: your ZIP code and shopping list item names are sent to Kroger through our server to look up shelf prices.</li>
+<li>Clipboard: when you open the app, it checks your clipboard for a recipe sent by our share screen. It ignores anything else.</li>
+</ul>
+<p>The services above and our server may keep basic technical records, such as your IP address and the time of a request.</p>
+<h2>What we do not do</h2>
+<p>We do not sell your information or use it for advertising.</p>
+<h2>Camera and photos</h2>
+<p>The app asks for camera and photo access so you can scan food, receipts, barcodes and recipes, and add pictures to your recipes.</p>
+<h2>Your choices</h2>
+<p>You can delete your recipes and lists in the app, or delete the app. To ask what we hold about you, or to have it corrected, exported or deleted (including a Kroger account connected in an earlier version), email digital.creative.solutions.studio@gmail.com. We will complete deletion requests within 30 days.</p>
+<h2>Children</h2>
+<p>Pantry Dominator is not directed at children under 13, and we do not knowingly collect personal information from them. If you think we have, email us and we will delete it.</p>
+<h2>Security</h2>
+<p>Data sent between the app and our server is encrypted (TLS).</p>
+<h2>Changes</h2>
+<p>We may update this policy. When we do, we will change the "Last updated" date above.</p>
+<h2>This website</h2>
+<p>This page is hosted by GitHub and uses Google Fonts. They may keep basic technical records, such as your IP address.</p>
 </main>
-
 <footer>
-  &copy; 2026 Pantry to Fork &nbsp;·&nbsp; From your pantry, to your plate.
+  <span><span>DCSS</span> · Digital Creative Solutions Studio · © 2026</span>
+  <span><a href="app.html">Pantry Dominator</a><a href="privacy.html">Privacy Policy</a><a href="mailto:digital.creative.solutions.studio@gmail.com">Contact</a></span>
 </footer>
+</body>
+</html>

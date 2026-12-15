@@ -1,64 +1,72 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delete Account — Pantry to Fork</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Your Data — Pantry Dominator</title>
+<meta name="description" content="How to delete your Pantry Dominator data.">
+<link rel="icon" href="pantry-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, sans-serif; background: #F7F4F0; color: #1A1410; line-height: 1.7; }
-  header { background: #1A1410; padding: 20px 32px; display: flex; align-items: center; gap: 12px; }
-  .logo { font-size: 18px; font-weight: 700; color: #fff; }
-  .logo span { color: #C4522A; }
-  main { max-width: 640px; margin: 0 auto; padding: 56px 24px 80px; }
-  h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-  .sub { color: #6B5B4E; margin-bottom: 40px; font-size: 15px; }
-  h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #C4522A; margin: 32px 0 12px; }
-  p { margin-bottom: 16px; font-size: 15px; color: #2A1F18; max-width: 60ch; }
-  ol { padding-left: 1.4em; margin-bottom: 16px; }
-  li { margin-bottom: 8px; font-size: 15px; color: #2A1F18; }
-  .email-btn { display: inline-block; margin-top: 24px; background: #C4522A; color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 15px; }
-  .email-btn:hover { background: #9E3E1C; }
-  .note { background: #fff; border: 1px solid #E2D8D0; border-left: 3px solid #C4522A; border-radius: 4px; padding: 16px 20px; margin-top: 32px; font-size: 14px; color: #6B5B4E; }
-  footer { text-align: center; padding: 32px; font-size: 12px; color: #9A8878; border-top: 1px solid #E2D8D0; }
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0b1f2e;--navy-mid:#142534;--teal:#2a9d8f;--teal-light:#4ecdc4;--muted:rgba(255,255,255,.62);--border:rgba(255,255,255,.08)}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:#fff;line-height:1.7;font-weight:300}
+a{color:var(--teal-light)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 64px;border-bottom:1px solid var(--border)}
+nav a{font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav .logo{color:#fff}.logo span,footer span span{color:var(--teal)}
+nav ul{display:flex;gap:40px;list-style:none}
+nav a.active,nav a:hover{color:#fff}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.1}
+h1{font-size:clamp(48px,7vw,80px);margin-bottom:20px}
+h1 em{color:var(--teal-light)}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:28px}
+h3{font-size:16px;font-weight:500;margin-bottom:6px}
+p{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 290px;gap:72px;align-items:center;padding:72px 64px}
+.icon{width:72px;height:72px;border-radius:16px;margin-bottom:24px}
+.lead{max-width:46ch;margin-bottom:28px;font-size:16px}
+.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:500;text-decoration:none;padding:13px 28px;border-radius:100px}
+.small{font-size:13px;margin-top:16px}
+.shot{width:100%;height:auto;border-radius:32px;border:8px solid #000;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+section.band{padding:80px 64px;border-top:1px solid var(--border)}
+section.alt{background:var(--navy-mid)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--border);border-radius:8px;padding:28px}
+.card p{font-size:14px}
+.doc{max-width:720px;margin:0 auto;padding:56px 24px 72px}
+.doc h1{font-size:52px}
+.doc h2{font-size:28px;margin:36px 0 10px}
+.doc p,.doc li{color:rgba(255,255,255,.82);margin-bottom:10px;font-size:15px}
+.doc ul{padding-left:20px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:40px 64px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+footer a{margin-left:20px}
+@media(max-width:768px){nav{padding:16px 24px}nav ul{display:none}.hero{grid-template-columns:1fr;padding:48px 24px;gap:48px}.shot{max-width:280px;display:block;margin:0 auto}section.band{padding:56px 24px}.grid{grid-template-columns:1fr}footer{padding:32px 24px}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">pantry <span>to</span> fork</div>
-</header>
-
-<main>
-  <h1>Delete Your Account</h1>
-  <p class="sub">Pantry to Fork — Account & Data Deletion Request</p>
-
-  <h2>What gets deleted</h2>
-  <p>When you request account deletion, we permanently remove:</p>
-  <ol>
-    <li>Your account and login credentials</li>
-    <li>Your pantry and fridge items</li>
-    <li>Your saved and created recipes</li>
-    <li>Your meal plans and shopping lists</li>
-    <li>All other personal data associated with your account</li>
-  </ol>
-  <p>Deletion is permanent and cannot be undone. We fulfill all requests within <strong>30 days</strong>.</p>
-
-  <h2>How to request deletion</h2>
-  <p>Send an email to <strong>email@sehankim.com</strong> from the email address associated with your Pantry to Fork account with the subject line <strong>"Delete My Account"</strong>. We will confirm deletion within 30 days.</p>
-
-  <a class="email-btn" href="mailto:email@sehankim.com?subject=Delete%20My%20Pantry%20to%20Fork%20Account&body=Please%20delete%20my%20Pantry%20to%20Fork%20account%20and%20all%20associated%20data.%0A%0AAccount%20email%3A%20">
-    Send Deletion Request
-  </a>
-
-  <div class="note">
-    <strong>Note:</strong> Please send your request from the email address you used to sign up for Pantry to Fork so we can verify and process it promptly.
-  </div>
+<nav>
+  <a href="index.html" class="logo"><span>DCSS</span> · Digital Creative Solutions Studio</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="app.html" class="active">App</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="index.html#contact">Get in touch</a></li>
+  </ul>
+</nav>
+<main class="doc">
+<h1>Delete your data</h1>
+<p>Pantry Dominator does not use accounts. Your pantry and fridge items, recipes, meal plan and shopping list are stored on your phone.</p>
+<h2>On your phone</h2>
+<p>Delete the app to remove them. A phone backup may keep a copy.</p>
+<h2>On our server</h2>
+<p>If you connected a Kroger account in an earlier version, or want to know whether we hold anything about you, email digital.creative.solutions.studio@gmail.com with the subject "Delete my data". We will complete deletion requests within 30 days.</p>
+<p><a class="btn" href="mailto:digital.creative.solutions.studio@gmail.com?subject=Delete%20my%20data">Email a deletion request</a></p>
 </main>
-
 <footer>
-  &copy; 2026 Pantry to Fork &nbsp;·&nbsp; <a href="/privacy.html" style="color:#C4522A">Privacy Policy</a>
+  <span><span>DCSS</span> · Digital Creative Solutions Studio · © 2026</span>
+  <span><a href="app.html">Pantry Dominator</a><a href="privacy.html">Privacy Policy</a><a href="mailto:digital.creative.solutions.studio@gmail.com">Contact</a></span>
 </footer>
-
 </body>
 </html>
